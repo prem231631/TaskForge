@@ -1,15 +1,48 @@
 
 .task-sidebar {
+  --sidebar-text: var(--color-text);
+  --sidebar-muted: var(--color-text-secondary);
+  --sidebar-subtle: var(--color-muted);
+  --sidebar-border: var(--color-border);
+  --sidebar-hover: var(--color-surface-secondary);
+  --sidebar-control-bg: var(--color-surface-secondary);
+  --sidebar-menu-bg: var(--color-surface);
+  --sidebar-menu-shadow: var(--shadow-lg);
+  --sidebar-accent-soft: var(--color-primary-soft);
+
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
+  box-sizing: border-box;
   width: 260px;
   height: 100vh;
   min-height: 600px;
   padding: 26px 20px;
-  color: #ffffff;
-  background: var(--color-sidebar);
+  color: var(--sidebar-text);
+  background: var(--color-surface);
+  border-right: 1px solid var(--sidebar-border);
   position: sticky;
   top: 0;
+  overflow-y: auto;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] .task-sidebar {
+  --sidebar-text: var(--color-text);
+  --sidebar-muted: var(--color-text-secondary);
+  --sidebar-subtle: var(--color-muted);
+  --sidebar-border: var(--color-border);
+  --sidebar-hover: var(--color-surface-secondary);
+  --sidebar-control-bg: var(--color-surface-secondary);
+  --sidebar-menu-bg: var(--color-surface);
+  --sidebar-menu-shadow: var(--shadow-lg);
+  --sidebar-accent-soft: var(--color-primary-soft);
+
+  background: var(--color-sidebar);
 }
 
 .task-sidebar__brand {
@@ -24,15 +57,17 @@
   display: flex;
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 12px;
   color: #ffffff;
-  background: #6755e8;
+  background: var(--color-primary);
 }
 
 .task-sidebar__brand h1 {
   margin: 0;
+  color: var(--sidebar-text);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -40,7 +75,7 @@
 
 .task-sidebar__brand p {
   margin: 3px 0 0;
-  color: #9999aa;
+  color: var(--sidebar-muted);
   font-size: 12px;
 }
 
@@ -55,11 +90,12 @@
   justify-content: space-between;
   width: 100%;
   padding: 11px;
-  border: 1px solid rgb(255 255 255 / 10%);
+  border: 1px solid var(--sidebar-border);
   border-radius: 12px;
-  color: #ffffff;
-  background: rgb(255 255 255 / 5%);
+  color: var(--sidebar-text);
+  background: var(--sidebar-control-bg);
   text-align: left;
+  cursor: pointer;
   transition:
     background 0.2s ease,
     border-color 0.2s ease;
@@ -67,8 +103,8 @@
 
 .task-sidebar__workspace:hover,
 .task-sidebar__workspace--open {
-  border-color: rgb(255 255 255 / 20%);
-  background: rgb(255 255 255 / 10%);
+  border-color: var(--color-primary);
+  background: var(--sidebar-hover);
 }
 
 .task-sidebar__workspace-info {
@@ -86,8 +122,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 9px;
-  color: #c8beff;
-  background: rgb(139 92 246 / 20%);
+  color: var(--color-primary);
+  background: var(--sidebar-accent-soft);
   font-size: 13px;
   font-weight: 600;
 }
@@ -99,6 +135,7 @@
 .task-sidebar__workspace-name {
   overflow: hidden;
   margin: 0;
+  color: var(--sidebar-text);
   font-size: 13px;
   font-weight: 500;
   text-overflow: ellipsis;
@@ -107,14 +144,14 @@
 
 .task-sidebar__workspace-plan {
   margin: 4px 0 0;
-  color: #9999aa;
+  color: var(--sidebar-muted);
   font-size: 11px;
   text-transform: capitalize;
 }
 
 .task-sidebar__workspace-chevron {
   flex-shrink: 0;
-  color: #9999aa;
+  color: var(--sidebar-muted);
   transition: transform 0.2s ease;
 }
 
@@ -127,20 +164,22 @@
   z-index: 20;
   top: calc(100% + 8px);
   left: 0;
+  box-sizing: border-box;
   width: 100%;
   max-height: 300px;
   overflow-y: auto;
   padding: 9px;
-  border: 1px solid rgb(255 255 255 / 12%);
+  border: 1px solid var(--sidebar-border);
   border-radius: 12px;
-  background: #242433;
-  box-shadow: 0 12px 30px rgb(0 0 0 / 28%);
+  color: var(--sidebar-text);
+  background: var(--sidebar-menu-bg);
+  box-shadow: var(--sidebar-menu-shadow);
   animation: workspace-menu-enter 0.15s ease-out;
 }
 
 .task-sidebar__workspace-menu-heading {
   margin: 5px 8px 9px;
-  color: #858596;
+  color: var(--sidebar-subtle);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.4px;
@@ -154,15 +193,21 @@
   padding: 9px 8px;
   border: none;
   border-radius: 8px;
-  color: #d8d8e2;
+  color: var(--sidebar-text);
   background: transparent;
   text-align: left;
-  transition: background 0.2s ease;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
-.task-sidebar__workspace-option:hover,
+.task-sidebar__workspace-option:hover {
+  background: var(--sidebar-hover);
+}
+
 .task-sidebar__workspace-option--active {
-  background: rgb(255 255 255 / 8%);
+  background: var(--sidebar-accent-soft);
 }
 
 .task-sidebar__workspace-option-avatar {
@@ -173,8 +218,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  color: #c8beff;
-  background: rgb(139 92 246 / 20%);
+  color: var(--color-primary);
+  background: var(--sidebar-accent-soft);
   font-size: 11px;
   font-weight: 600;
 }
@@ -189,6 +234,7 @@
 
 .task-sidebar__workspace-option-name {
   overflow: hidden;
+  color: var(--sidebar-text);
   font-size: 12px;
   font-weight: 500;
   text-overflow: ellipsis;
@@ -196,18 +242,18 @@
 }
 
 .task-sidebar__workspace-option-role {
-  color: #9999aa;
+  color: var(--sidebar-muted);
   font-size: 10px;
 }
 
 .task-sidebar__workspace-option-check {
   flex-shrink: 0;
-  color: #a99bff;
+  color: var(--color-primary);
 }
 
 .task-sidebar__workspace-empty {
   margin: 8px;
-  color: #aaaabb;
+  color: var(--sidebar-muted);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -235,7 +281,7 @@
 .task-sidebar__group-title {
   margin: 0 0 12px;
   padding: 0 12px;
-  color: #858596;
+  color: var(--sidebar-subtle);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -255,18 +301,21 @@
   padding: 11px 12px;
   border: none;
   border-radius: 9px;
-  color: #a5a5b5;
+  color: var(--sidebar-muted);
   background: transparent;
+  font-family: inherit;
   font-size: 13px;
   text-align: left;
+  text-decoration: none;
+  cursor: pointer;
   transition:
     background 0.2s ease,
     color 0.2s ease;
 }
 
 .task-sidebar__nav-item:hover:not(:disabled) {
-  color: #ffffff;
-  background: rgb(255 255 255 / 6%);
+  color: var(--sidebar-text);
+  background: var(--sidebar-hover);
 }
 
 .task-sidebar__nav-item:disabled {
@@ -276,12 +325,13 @@
 
 .task-sidebar__nav-item--active {
   color: #ffffff;
-  background: #6755e8;
+  background: var(--color-primary);
   font-weight: 600;
 }
 
 .task-sidebar__nav-item--active:hover {
-  background: #5140cc;
+  color: #ffffff;
+  background: var(--color-primary-hover);
 }
 
 .task-sidebar__footer {
@@ -289,7 +339,7 @@
   flex-direction: column;
   gap: 4px;
   padding-top: 18px;
-  border-top: 1px solid rgb(255 255 255 / 10%);
+  border-top: 1px solid var(--sidebar-border);
 }
 
 .task-sidebar__workspace-create-link {
@@ -299,7 +349,7 @@
   margin: 8px 5px 3px;
   padding: 9px 8px;
   border-radius: 8px;
-  color: #b8adff;
+  color: var(--color-primary);
   font-size: 11px;
   font-weight: 600;
   text-decoration: none;
@@ -309,6 +359,33 @@
 }
 
 .task-sidebar__workspace-create-link:hover {
-  color: #ffffff;
-  background: rgb(255 255 255 / 8%);
+  color: var(--sidebar-text);
+  background: var(--sidebar-hover);
+}
+
+.task-sidebar button:focus-visible,
+.task-sidebar a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .task-sidebar {
+    width: 230px;
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .task-sidebar {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    position: relative;
+    padding: 18px;
+  }
+
+  .task-sidebar__navigation {
+    flex: initial;
+  }
 }

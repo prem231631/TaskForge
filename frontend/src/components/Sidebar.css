@@ -389,3 +389,198 @@
     flex: initial;
   }
 }
+
+
+/* Sidebar collapse controls */
+.task-sidebar__brand {
+  position: relative;
+  min-width: 0;
+}
+
+.task-sidebar__brand-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.task-sidebar__collapse-button,
+.task-sidebar__mobile-close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--sidebar-muted);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.task-sidebar__collapse-button:hover,
+.task-sidebar__mobile-close:hover {
+  color: var(--sidebar-text);
+  background: var(--sidebar-hover);
+  border-color: var(--sidebar-border);
+}
+
+.task-sidebar__mobile-close {
+  display: none;
+}
+
+/* Collapsed desktop sidebar */
+.task-sidebar--collapsed {
+  width: 76px;
+  padding: 24px 10px;
+  align-items: center;
+  overflow-x: visible;
+}
+
+.task-sidebar--collapsed .task-sidebar__brand {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 34px;
+  padding: 0;
+}
+
+.task-sidebar--collapsed .task-sidebar__brand-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.task-sidebar--collapsed .task-sidebar__collapse-button {
+  position: absolute;
+  top: 48px;
+  right: 12px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  background: var(--sidebar-menu-bg);
+  border-color: var(--sidebar-border);
+}
+
+.task-sidebar--collapsed .task-sidebar__workspace-wrapper {
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+.task-sidebar--collapsed .task-sidebar__workspace {
+  justify-content: center;
+  padding: 9px 5px;
+}
+
+.task-sidebar--collapsed .task-sidebar__workspace-info {
+  justify-content: center;
+}
+
+.task-sidebar--collapsed .task-sidebar__workspace-avatar {
+  width: 38px;
+  height: 38px;
+}
+
+.task-sidebar--collapsed .task-sidebar__workspace-menu {
+  left: calc(100% + 12px);
+  width: 230px;
+}
+
+.task-sidebar--collapsed .task-sidebar__navigation {
+  width: 100%;
+}
+
+.task-sidebar--collapsed .task-sidebar__group {
+  margin-bottom: 20px;
+}
+
+.task-sidebar--collapsed .task-sidebar__nav-list {
+  align-items: center;
+}
+
+.task-sidebar--collapsed .task-sidebar__nav-item {
+  justify-content: center;
+  gap: 0;
+  width: 48px;
+  min-height: 44px;
+  padding: 11px 0;
+}
+
+.task-sidebar--collapsed .task-sidebar__nav-item span {
+  display: none;
+}
+
+.task-sidebar--collapsed .task-sidebar__footer {
+  width: 100%;
+  align-items: center;
+}
+
+.task-sidebar--collapsed .task-sidebar__footer .task-sidebar__nav-item {
+  justify-content: center;
+}
+
+/* Keep the mobile drawer expanded regardless of desktop state */
+@media (max-width: 1023px) {
+  .task-sidebar--collapsed {
+    width: 100%;
+    padding: 24px 20px;
+    align-items: stretch;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__brand {
+    justify-content: flex-start;
+    margin-bottom: 34px;
+    padding: 0 4px;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__brand-text,
+  .task-sidebar--collapsed .task-sidebar__workspace-text,
+  .task-sidebar--collapsed .task-sidebar__workspace-chevron,
+  .task-sidebar--collapsed .task-sidebar__group-title,
+  .task-sidebar--collapsed .task-sidebar__nav-item span {
+    display: initial;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__collapse-button {
+    display: none;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__mobile-close {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__workspace-wrapper,
+  .task-sidebar--collapsed .task-sidebar__navigation,
+  .task-sidebar--collapsed .task-sidebar__footer {
+    width: 100%;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__workspace {
+    justify-content: space-between;
+    padding: 11px;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__workspace-menu {
+    left: 0;
+    width: 100%;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__nav-list {
+    align-items: stretch;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__nav-item {
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 0;
+    padding: 11px 12px;
+  }
+
+  .task-sidebar--collapsed .task-sidebar__footer {
+    align-items: stretch;
+  }
+}

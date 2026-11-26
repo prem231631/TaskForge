@@ -23,22 +23,16 @@ import { useNotifications } from '../context/useNotifications'
 import './Header.css'
 
 function formatNotificationDate(value) {
-  if (!value) {
-    return ''
-  }
+  if (!value) return ''
 
   const date = new Date(value)
 
-  if (Number.isNaN(date.getTime())) {
-    return ''
-  }
+  if (Number.isNaN(date.getTime())) return ''
 
   const now = new Date()
   const difference = now.getTime() - date.getTime()
 
-  if (difference < 60_000) {
-    return 'Just now'
-  }
+  if (difference < 60_000) return 'Just now'
 
   if (difference < 3_600_000) {
     return `${Math.floor(difference / 60_000)}m ago`
@@ -62,9 +56,10 @@ function formatNotificationDate(value) {
   })
 }
 
-export default function Header() {
+export default function Header({ onMobileMenuClick }) {
   const { theme, toggleTheme } = useTheme()
   const { user, logout } = useAuth()
+
   const {
     notifications,
     unreadCount,
@@ -197,6 +192,7 @@ export default function Header() {
           className="dashboard-header__mobile-menu"
           aria-label="Open navigation"
           type="button"
+          onClick={onMobileMenuClick}
         >
           <Menu size={21} />
         </button>
@@ -213,9 +209,7 @@ export default function Header() {
             aria-label="Search"
           />
 
-          <span className="dashboard-header__shortcut">
-            /
-          </span>
+          <span className="dashboard-header__shortcut">/</span>
         </div>
       </div>
 

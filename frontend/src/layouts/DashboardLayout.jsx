@@ -55,7 +55,7 @@ export default function DashboardLayout({ children }) {
         }`}
       >
         <Sidebar
-          collapsed={isSidebarCollapsed}
+          collapsed={isSidebarCollapsed && !isMobileSidebarOpen}
           onToggleCollapse={toggleSidebar}
           onCloseMobile={closeMobileSidebar}
         />

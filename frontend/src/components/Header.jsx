@@ -135,6 +135,15 @@ export default function Header({ onMobileMenuClick }) {
     navigate('/profile')
   }
 
+  function handleNewTask() {
+    setIsProfileOpen(false)
+    setIsNotificationsOpen(false)
+
+    navigate('/tasks', {
+      state: { openCreateTask: true },
+    })
+  }
+
   async function handleNotificationToggle() {
     const nextOpen = !isNotificationsOpen
 
@@ -217,6 +226,7 @@ export default function Header({ onMobileMenuClick }) {
         <button
           className="dashboard-header__new-task"
           type="button"
+          onClick={handleNewTask}
         >
           <Plus size={17} />
           New Task
